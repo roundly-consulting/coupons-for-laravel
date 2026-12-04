@@ -1,0 +1,1269 @@
+{
+    "discounts": [
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1000,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "500",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "4500",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "500",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 3333,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "1001",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "334",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "667",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "334",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1250,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "999",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "125",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "874",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "125",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 5000,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "1",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "1",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "1",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 5000,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "3",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "2",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "1",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "2",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "49",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "49",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "1",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "4999",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "1",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "15000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "2",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "14998",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "2",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 2500,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "0",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 2500,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "-500",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "-500",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 10000,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "4321",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "4321",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "4321",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 0,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "4321",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "4321",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1550,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "333",
+                "currency": "JPY"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "52",
+                    "currency": "JPY"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "281",
+                    "currency": "JPY"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "52",
+                    "currency": "JPY"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1550,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "12345",
+                "currency": "BHD"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "1913",
+                    "currency": "BHD"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "10432",
+                    "currency": "BHD"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "1913",
+                    "currency": "BHD"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 2500,
+                "currency": "EUR",
+                "max_discount": "500",
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "10000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "500",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "9500",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "500",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 2500,
+                "currency": "EUR",
+                "max_discount": "500",
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "1000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "250",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "750",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "250",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 2500,
+                "currency": "EUR",
+                "max_discount": "500",
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "1000",
+                "currency": "USD"
+            },
+            "discount_for": {
+                "error": "CurrencyMismatch",
+                "message": "Cannot combine [EUR] (exponent 2) with [USD] (exponent 2); convert explicitly first."
+            },
+            "apply": {
+                "error": "CurrencyMismatch",
+                "message": "Cannot combine [EUR] (exponent 2) with [USD] (exponent 2); convert explicitly first."
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "USD"
+                }
+            },
+            "applies_to_currency": false,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1000,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": "2000"
+            },
+            "price": {
+                "minor": "1999",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "200",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "1799",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "200",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": false
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "percentage",
+                "value": 1000,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": "2000"
+            },
+            "price": {
+                "minor": "2000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "200",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "1800",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "200",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 500,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "500",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "4500",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "500",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 500,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "300",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "300",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "300",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 500,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "0",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 500,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "5000",
+                "currency": "USD"
+            },
+            "discount_for": {
+                "error": "CurrencyMismatch",
+                "message": "Cannot combine [EUR] (exponent 2) with [USD] (exponent 2); convert explicitly first."
+            },
+            "apply": {
+                "error": "CurrencyMismatch",
+                "message": "Cannot combine [EUR] (exponent 2) with [USD] (exponent 2); convert explicitly first."
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "USD"
+                }
+            },
+            "applies_to_currency": false,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 0,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "5000",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 1500,
+                "currency": "EUR",
+                "max_discount": "1000",
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "1000",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "4000",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "1000",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 700,
+                "currency": "JPY",
+                "max_discount": null,
+                "minimum_spend": "1000"
+            },
+            "price": {
+                "minor": "999",
+                "currency": "JPY"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "700",
+                    "currency": "JPY"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "299",
+                    "currency": "JPY"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "700",
+                    "currency": "JPY"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": false
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "fixed",
+                "value": 700,
+                "currency": "JPY",
+                "max_discount": null,
+                "minimum_spend": "1000"
+            },
+            "price": {
+                "minor": "1000",
+                "currency": "JPY"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "700",
+                    "currency": "JPY"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "300",
+                    "currency": "JPY"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "700",
+                    "currency": "JPY"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": false
+        },
+        {
+            "coupon": {
+                "type": "free_shipping",
+                "value": 0,
+                "currency": null,
+                "max_discount": null,
+                "minimum_spend": null
+            },
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "5000",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": true
+            },
+            "free_shipping": true
+        },
+        {
+            "coupon": {
+                "type": "free_shipping",
+                "value": 0,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": "3000"
+            },
+            "price": {
+                "minor": "2500",
+                "currency": "EUR"
+            },
+            "discount_for": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "apply": {
+                "ok": {
+                    "minor": "2500",
+                    "currency": "EUR"
+                }
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "EUR"
+                }
+            },
+            "applies_to_currency": true,
+            "meets_minimum_spend": {
+                "ok": false
+            },
+            "free_shipping": true
+        },
+        {
+            "coupon": {
+                "type": "free_shipping",
+                "value": 0,
+                "currency": "EUR",
+                "max_discount": null,
+                "minimum_spend": "3000"
+            },
+            "price": {
+                "minor": "2500",
+                "currency": "USD"
+            },
+            "discount_for": {
+                "error": "CurrencyMismatch",
+                "message": "Cannot combine [EUR] (exponent 2) with [USD] (exponent 2); convert explicitly first."
+            },
+            "apply": {
+                "error": "CurrencyMismatch",
+                "message": "Cannot combine [EUR] (exponent 2) with [USD] (exponent 2); convert explicitly first."
+            },
+            "preview": {
+                "ok": {
+                    "minor": "0",
+                    "currency": "USD"
+                }
+            },
+            "applies_to_currency": false,
+            "meets_minimum_spend": {
+                "error": "CurrencyMismatch",
+                "message": "Cannot combine [USD] (exponent 2) with [EUR] (exponent 2); convert explicitly first."
+            },
+            "free_shipping": true
+        }
+    ],
+    "usage": [
+        {
+            "usage": 0,
+            "max_usage": 0,
+            "remaining_usage": null,
+            "usage_percentage": null,
+            "at_maximum_usage": false,
+            "used_at_least_once": false
+        },
+        {
+            "usage": 5,
+            "max_usage": 0,
+            "remaining_usage": null,
+            "usage_percentage": null,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 0,
+            "max_usage": 3,
+            "remaining_usage": 3,
+            "usage_percentage": 0.0,
+            "at_maximum_usage": false,
+            "used_at_least_once": false
+        },
+        {
+            "usage": 1,
+            "max_usage": 3,
+            "remaining_usage": 2,
+            "usage_percentage": 33.33,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 2,
+            "max_usage": 3,
+            "remaining_usage": 1,
+            "usage_percentage": 66.67,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 3,
+            "max_usage": 3,
+            "remaining_usage": 0,
+            "usage_percentage": 100.0,
+            "at_maximum_usage": true,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 4,
+            "max_usage": 3,
+            "remaining_usage": 0,
+            "usage_percentage": 100.0,
+            "at_maximum_usage": true,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 1,
+            "max_usage": 8,
+            "remaining_usage": 7,
+            "usage_percentage": 12.5,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 1,
+            "max_usage": 6,
+            "remaining_usage": 5,
+            "usage_percentage": 16.67,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 1,
+            "max_usage": 7,
+            "remaining_usage": 6,
+            "usage_percentage": 14.29,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 5,
+            "max_usage": 6,
+            "remaining_usage": 1,
+            "usage_percentage": 83.33,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 1,
+            "max_usage": 32,
+            "remaining_usage": 31,
+            "usage_percentage": 3.13,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 7,
+            "max_usage": 1000,
+            "remaining_usage": 993,
+            "usage_percentage": 0.7,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 1,
+            "max_usage": 2000000000,
+            "remaining_usage": 1999999999,
+            "usage_percentage": 0.0,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        },
+        {
+            "usage": 1999999999,
+            "max_usage": 2000000000,
+            "remaining_usage": 1,
+            "usage_percentage": 100.0,
+            "at_maximum_usage": false,
+            "used_at_least_once": true
+        }
+    ],
+    "codes": [
+        {
+            "given": "summer",
+            "normalized": "SUMMER"
+        },
+        {
+            "given": "Summer",
+            "normalized": "SUMMER"
+        },
+        {
+            "given": "  SUMMER \t",
+            "normalized": "SUMMER"
+        },
+        {
+            "given": " summer ",
+            "normalized": "SUMMER"
+        },
+        {
+            "given": " code　",
+            "normalized": "CODE"
+        },
+        {
+            "given": "​zero﻿",
+            "normalized": "ZERO"
+        },
+        {
+            "given": "\n\r\u000b\fcode\f",
+            "normalized": "CODE"
+        },
+        {
+            "given": "ärger",
+            "normalized": "ÄRGER"
+        },
+        {
+            "given": "straße",
+            "normalized": "STRASSE"
+        },
+        {
+            "given": "ﬁx",
+            "normalized": "FIX"
+        },
+        {
+            "given": "ǆ",
+            "normalized": "Ǆ"
+        },
+        {
+            "given": "istanbul",
+            "normalized": "ISTANBUL"
+        },
+        {
+            "given": "ΣΊΣΥΦΟΣ",
+            "normalized": "ΣΊΣΥΦΟΣ"
+        },
+        {
+            "given": "σίσυφος",
+            "normalized": "ΣΊΣΥΦΟΣ"
+        },
+        {
+            "given": "mixed-Code_2026",
+            "normalized": "MIXED-CODE_2026"
+        },
+        {
+            "given": "   ",
+            "normalized": ""
+        },
+        {
+            "given": "",
+            "normalized": ""
+        },
+        {
+            "given": "a b",
+            "normalized": "A B"
+        }
+    ]
+}

@@ -1,0 +1,600 @@
+{
+    "results": [
+        {
+            "code": "SUMMER",
+            "price": {
+                "minor": "2000",
+                "currency": "EUR"
+            },
+            "redeemer": "Ada",
+            "check": null,
+            "result": {
+                "ok": {
+                    "discount": {
+                        "minor": "500",
+                        "currency": "EUR"
+                    },
+                    "total": {
+                        "minor": "1500",
+                        "currency": "EUR"
+                    },
+                    "free_shipping": false,
+                    "usage": 1
+                }
+            }
+        },
+        {
+            "code": "summer",
+            "price": {
+                "minor": "8000",
+                "currency": "EUR"
+            },
+            "redeemer": "Ada",
+            "check": "already_redeemed",
+            "result": {
+                "error": "CouponAlreadyRedeemed",
+                "message": "Coupon [SUMMER] has already been redeemed the maximum number of times by this redeemer."
+            }
+        },
+        {
+            "code": "summer",
+            "price": {
+                "minor": "8000",
+                "currency": "EUR"
+            },
+            "redeemer": "Lin",
+            "check": null,
+            "result": {
+                "ok": {
+                    "discount": {
+                        "minor": "1000",
+                        "currency": "EUR"
+                    },
+                    "total": {
+                        "minor": "7000",
+                        "currency": "EUR"
+                    },
+                    "free_shipping": false,
+                    "usage": 2
+                }
+            }
+        },
+        {
+            "code": "SUMMER",
+            "price": {
+                "minor": "8000",
+                "currency": "USD"
+            },
+            "redeemer": null,
+            "check": "currency_mismatch",
+            "result": {
+                "error": "CurrencyMismatch",
+                "message": "Coupon [SUMMER] is locked to EUR and cannot apply to USD."
+            }
+        },
+        {
+            "code": "TENOFF",
+            "price": {
+                "minor": "4999",
+                "currency": "EUR"
+            },
+            "redeemer": "Ada",
+            "check": "minimum_spend_not_met",
+            "result": {
+                "error": "MinimumSpendNotMet",
+                "message": "Coupon [TENOFF] requires a minimum spend of 50.00 EUR."
+            }
+        },
+        {
+            "code": "TENOFF",
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "redeemer": "Ada",
+            "check": null,
+            "result": {
+                "ok": {
+                    "discount": {
+                        "minor": "1000",
+                        "currency": "EUR"
+                    },
+                    "total": {
+                        "minor": "4000",
+                        "currency": "EUR"
+                    },
+                    "free_shipping": false,
+                    "usage": 1
+                }
+            }
+        },
+        {
+            "code": "TENOFF",
+            "price": {
+                "minor": "5000",
+                "currency": "EUR"
+            },
+            "redeemer": "Ada",
+            "check": null,
+            "result": {
+                "ok": {
+                    "discount": {
+                        "minor": "1000",
+                        "currency": "EUR"
+                    },
+                    "total": {
+                        "minor": "4000",
+                        "currency": "EUR"
+                    },
+                    "free_shipping": false,
+                    "usage": 2
+                }
+            }
+        },
+        {
+            "code": "SHIPFREE",
+            "price": {
+                "minor": "2500",
+                "currency": "EUR"
+            },
+            "redeemer": "Lin",
+            "check": null,
+            "result": {
+                "ok": {
+                    "discount": {
+                        "minor": "0",
+                        "currency": "EUR"
+                    },
+                    "total": {
+                        "minor": "2500",
+                        "currency": "EUR"
+                    },
+                    "free_shipping": true,
+                    "usage": 1
+                }
+            }
+        },
+        {
+            "code": "SHIPFREE",
+            "price": {
+                "minor": "2500",
+                "currency": "EUR"
+            },
+            "redeemer": "Lin",
+            "check": "at_max_usage",
+            "result": {
+                "error": "CouponAtMaxUsage",
+                "message": "Coupon [SHIPFREE] has reached its maximum usage."
+            }
+        },
+        {
+            "code": "QUIET",
+            "price": {
+                "minor": "1000",
+                "currency": "EUR"
+            },
+            "redeemer": null,
+            "check": "expired",
+            "result": {
+                "error": "CouponExpired",
+                "message": "Coupon [QUIET] is expired or not yet active."
+            }
+        },
+        {
+            "code": "NOPE",
+            "price": {
+                "minor": "1000",
+                "currency": "EUR"
+            },
+            "redeemer": "Ada",
+            "check": "not_found",
+            "result": {
+                "error": "CouponNotFound",
+                "message": "No coupon found for code [NOPE]."
+            }
+        },
+        {
+            "code": "SUMMER",
+            "price": {
+                "minor": "1999",
+                "currency": "EUR"
+            },
+            "redeemer": null,
+            "check": null,
+            "result": {
+                "ok": {
+                    "discount": {
+                        "minor": "500",
+                        "currency": "EUR"
+                    },
+                    "total": {
+                        "minor": "1499",
+                        "currency": "EUR"
+                    },
+                    "free_shipping": false,
+                    "usage": 3
+                }
+            }
+        },
+        {
+            "code": "SUMMER",
+            "price": {
+                "minor": "4000",
+                "currency": "EUR"
+            },
+            "redeemer": null,
+            "check": "at_max_usage",
+            "result": {
+                "error": "CouponAtMaxUsage",
+                "message": "Coupon [SUMMER] has reached its maximum usage."
+            }
+        }
+    ],
+    "coupons": [
+        {
+            "code": "SUMMER",
+            "type": "percentage",
+            "value": 2500,
+            "usage": 3,
+            "max_usage": 3,
+            "max_usage_per_redeemer": 1,
+            "currency": "EUR",
+            "minimum_spend": null,
+            "max_discount": "1000",
+            "activated": true,
+            "expired": true,
+            "trashed": false
+        },
+        {
+            "code": "TENOFF",
+            "type": "fixed",
+            "value": 1000,
+            "usage": 2,
+            "max_usage": 0,
+            "max_usage_per_redeemer": 0,
+            "currency": "EUR",
+            "minimum_spend": "5000",
+            "max_discount": null,
+            "activated": true,
+            "expired": true,
+            "trashed": false
+        },
+        {
+            "code": "SHIPFREE",
+            "type": "free_shipping",
+            "value": 0,
+            "usage": 1,
+            "max_usage": 1,
+            "max_usage_per_redeemer": 0,
+            "currency": null,
+            "minimum_spend": null,
+            "max_discount": null,
+            "activated": true,
+            "expired": true,
+            "trashed": false
+        },
+        {
+            "code": "QUIET",
+            "type": "percentage",
+            "value": 1250,
+            "usage": 0,
+            "max_usage": 0,
+            "max_usage_per_redeemer": 0,
+            "currency": null,
+            "minimum_spend": null,
+            "max_discount": null,
+            "activated": false,
+            "expired": true,
+            "trashed": false
+        }
+    ],
+    "redemptions": [
+        {
+            "coupon": "SUMMER",
+            "redeemer_type": "Customer",
+            "redeemer": "Ada",
+            "amount_discounted": "500",
+            "currency": "EUR"
+        },
+        {
+            "coupon": "SUMMER",
+            "redeemer_type": "Customer",
+            "redeemer": "Lin",
+            "amount_discounted": "1000",
+            "currency": "EUR"
+        },
+        {
+            "coupon": "TENOFF",
+            "redeemer_type": "Customer",
+            "redeemer": "Ada",
+            "amount_discounted": "1000",
+            "currency": "EUR"
+        },
+        {
+            "coupon": "TENOFF",
+            "redeemer_type": "Customer",
+            "redeemer": "Ada",
+            "amount_discounted": "1000",
+            "currency": "EUR"
+        },
+        {
+            "coupon": "SHIPFREE",
+            "redeemer_type": "Customer",
+            "redeemer": "Lin",
+            "amount_discounted": "0",
+            "currency": "EUR"
+        }
+    ],
+    "reads": {
+        "usage_by_ada": 1,
+        "remaining_for_ada": 0,
+        "remaining_for_lin": 0,
+        "ada_has_redeemed_summer": true,
+        "lin_has_redeemed_tenoff": false,
+        "remaining_usage": 0,
+        "usage_percentage": 100.0,
+        "revoked": "TENOFF",
+        "expired_all": 3,
+        "check_unknown": "not_found",
+        "check_blank": "not_found",
+        "check_revoked": "expired",
+        "preview_mismatch": {
+            "minor": "0",
+            "currency": "USD"
+        }
+    },
+    "events": [
+        {
+            "event": "CouponCreated",
+            "code": "SUMMER"
+        },
+        {
+            "event": "CouponCreated",
+            "code": "TENOFF"
+        },
+        {
+            "event": "CouponCreated",
+            "code": "SHIPFREE"
+        },
+        {
+            "event": "CouponRedeemed",
+            "code": "SUMMER",
+            "usage": 1,
+            "discount": {
+                "minor": "500",
+                "currency": "EUR"
+            },
+            "total": {
+                "minor": "1500",
+                "currency": "EUR"
+            },
+            "redeemer": {
+                "type": "Customer",
+                "name": "Ada"
+            },
+            "free_shipping": false
+        },
+        {
+            "event": "CouponRedemptionFailed",
+            "code": "SUMMER",
+            "reason": "already_redeemed",
+            "redeemer": "Ada"
+        },
+        {
+            "event": "CouponRedeemed",
+            "code": "SUMMER",
+            "usage": 2,
+            "discount": {
+                "minor": "1000",
+                "currency": "EUR"
+            },
+            "total": {
+                "minor": "7000",
+                "currency": "EUR"
+            },
+            "redeemer": {
+                "type": "Customer",
+                "name": "Lin"
+            },
+            "free_shipping": false
+        },
+        {
+            "event": "CouponRedemptionFailed",
+            "code": "SUMMER",
+            "reason": "currency_mismatch",
+            "redeemer": null
+        },
+        {
+            "event": "CouponRedemptionFailed",
+            "code": "TENOFF",
+            "reason": "minimum_spend_not_met",
+            "redeemer": "Ada"
+        },
+        {
+            "event": "CouponRedeemed",
+            "code": "TENOFF",
+            "usage": 1,
+            "discount": {
+                "minor": "1000",
+                "currency": "EUR"
+            },
+            "total": {
+                "minor": "4000",
+                "currency": "EUR"
+            },
+            "redeemer": {
+                "type": "Customer",
+                "name": "Ada"
+            },
+            "free_shipping": false
+        },
+        {
+            "event": "CouponRedeemed",
+            "code": "TENOFF",
+            "usage": 2,
+            "discount": {
+                "minor": "1000",
+                "currency": "EUR"
+            },
+            "total": {
+                "minor": "4000",
+                "currency": "EUR"
+            },
+            "redeemer": {
+                "type": "Customer",
+                "name": "Ada"
+            },
+            "free_shipping": false
+        },
+        {
+            "event": "CouponRedeemed",
+            "code": "SHIPFREE",
+            "usage": 1,
+            "discount": {
+                "minor": "0",
+                "currency": "EUR"
+            },
+            "total": {
+                "minor": "2500",
+                "currency": "EUR"
+            },
+            "redeemer": {
+                "type": "Customer",
+                "name": "Lin"
+            },
+            "free_shipping": true
+        },
+        {
+            "event": "CouponExhausted",
+            "code": "SHIPFREE",
+            "usage": 1
+        },
+        {
+            "event": "CouponRedemptionFailed",
+            "code": "SHIPFREE",
+            "reason": "at_max_usage",
+            "redeemer": "Lin"
+        },
+        {
+            "event": "CouponRedemptionFailed",
+            "code": "QUIET",
+            "reason": "expired",
+            "redeemer": null
+        },
+        {
+            "event": "CouponRedemptionFailed",
+            "code": "NOPE",
+            "reason": "not_found",
+            "redeemer": "Ada"
+        },
+        {
+            "event": "CouponRedeemed",
+            "code": "SUMMER",
+            "usage": 3,
+            "discount": {
+                "minor": "500",
+                "currency": "EUR"
+            },
+            "total": {
+                "minor": "1499",
+                "currency": "EUR"
+            },
+            "redeemer": null,
+            "free_shipping": false
+        },
+        {
+            "event": "CouponExhausted",
+            "code": "SUMMER",
+            "usage": 3
+        },
+        {
+            "event": "CouponRedemptionFailed",
+            "code": "SUMMER",
+            "reason": "at_max_usage",
+            "redeemer": null
+        },
+        {
+            "event": "CouponRevoked",
+            "code": "TENOFF"
+        },
+        {
+            "event": "CouponRevoked",
+            "code": "SUMMER"
+        },
+        {
+            "event": "CouponRevoked",
+            "code": "SHIPFREE"
+        },
+        {
+            "event": "CouponRevoked",
+            "code": "QUIET"
+        }
+    ],
+    "errors": {
+        "not_found": "No coupon found for code [MISSING].",
+        "code_taken": "Coupon code [SUMMER] is already taken.",
+        "expired": "Coupon [SUMMER] is expired or not yet active.",
+        "at_max_usage": "Coupon [SUMMER] has reached its maximum usage.",
+        "already_redeemed": "Coupon [SUMMER] has already been redeemed the maximum number of times by this redeemer.",
+        "currency_mismatch": "Coupon [SUMMER] is locked to EUR and cannot apply to USD.",
+        "minimum_spend_not_met": "Coupon [TENOFF] requires a minimum spend of 50.00 EUR.",
+        "blank_code": "A coupon code cannot be blank.",
+        "fixed_without_currency": "Fixed coupon [TENOFF] must be locked to a currency: its value is an amount of minor units of that currency.",
+        "percent_out_of_range": "A percentage coupon's value is in basis points and must be between 0 and 10000 (0..100 %), 10001 given.",
+        "negative_value": "A fixed coupon's value is an amount of minor units and cannot be negative, -5 given.",
+        "invalid_charset": "Configuration value [coupons.code.charset] must contain at least 2 symbols.",
+        "code_space_exhausted": "Could not generate a unique coupon code in 10 attempts: the code space set by [coupons.code.length] and [coupons.code.charset] is nearly exhausted. Widen it, or pass an explicit code."
+    },
+    "reasons": [
+        {
+            "value": "not_found",
+            "key": "coupons::messages.not_found",
+            "en": "The coupon \"SUMMER\" does not exist."
+        },
+        {
+            "value": "currency_mismatch",
+            "key": "coupons::messages.currency_mismatch",
+            "en": "This coupon cannot be used in the selected currency."
+        },
+        {
+            "value": "minimum_spend_not_met",
+            "key": "coupons::messages.minimum_spend_not_met",
+            "en": "Your total does not meet this coupon’s minimum spend."
+        },
+        {
+            "value": "expired",
+            "key": "coupons::messages.expired",
+            "en": "This coupon is no longer available."
+        },
+        {
+            "value": "at_max_usage",
+            "key": "coupons::messages.at_max_usage",
+            "en": "This coupon has reached its usage limit."
+        },
+        {
+            "value": "already_redeemed",
+            "key": "coupons::messages.already_redeemed",
+            "en": "You have already used this coupon."
+        }
+    ],
+    "types": [
+        {
+            "value": "fixed",
+            "label": "Fixed amount",
+            "description": "Subtracts a fixed amount from the price.",
+            "requires_value": true
+        },
+        {
+            "value": "percentage",
+            "label": "Percentage",
+            "description": "Subtracts a percentage of the price.",
+            "requires_value": true
+        },
+        {
+            "value": "free_shipping",
+            "label": "Free shipping",
+            "description": "Marks the order for free shipping.",
+            "requires_value": false
+        }
+    ]
+}
