@@ -6,6 +6,7 @@ namespace RoundlyConsulting\Coupons\Actions;
 
 use RoundlyConsulting\Coupons\Events\CouponRevoked;
 use RoundlyConsulting\Coupons\Models\Coupon;
+use RoundlyConsulting\Coupons\Support\AfterWrite;
 
 /**
  * Revoke a coupon: expire it now and fire CouponRevoked. The one path both
@@ -19,7 +20,7 @@ final readonly class RevokeCouponAction
     {
         $coupon->expire()->save();
 
-        CouponRevoked::dispatch($coupon);
+        AfterWrite::dispatch(fn () => CouponRevoked::dispatch($coupon));
 
         return $coupon;
     }

@@ -126,6 +126,9 @@ arch('src uses only allowed namespaces')
         'trans',
         'dispatch',
         'fake',
+        // After-commit listener failures are reported, not thrown (Support\CommittedTransaction).
+        'report',
+        'Throwable',
     ])
     // CouponsFake ships PHPUnit assertions for host-app tests.
     ->ignoring('PHPUnit\Framework\Assert');

@@ -12,6 +12,7 @@ use RoundlyConsulting\Coupons\Exceptions\CouponCodeTaken;
 use RoundlyConsulting\Coupons\Exceptions\InvalidCouponConfiguration;
 use RoundlyConsulting\Coupons\Exceptions\InvalidCouponDefinition;
 use RoundlyConsulting\Coupons\Models\Coupon;
+use RoundlyConsulting\Coupons\Support\AfterWrite;
 use RoundlyConsulting\Coupons\Support\CodeFormat;
 use RoundlyConsulting\Coupons\Support\CouponModel;
 use RoundlyConsulting\Money\Exceptions\CurrencyMismatch;
@@ -68,7 +69,7 @@ final readonly class CreateCouponAction
         }
 
         if (! $quiet) {
-            CouponCreated::dispatch($coupon);
+            AfterWrite::dispatch(fn () => CouponCreated::dispatch($coupon));
         }
 
         return $coupon;

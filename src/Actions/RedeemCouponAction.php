@@ -20,6 +20,7 @@ use RoundlyConsulting\Coupons\Exceptions\CurrencyMismatch;
 use RoundlyConsulting\Coupons\Exceptions\MinimumSpendNotMet;
 use RoundlyConsulting\Coupons\Models\Coupon;
 use RoundlyConsulting\Coupons\Support\CodeFormat;
+use RoundlyConsulting\Coupons\Support\CommittedTransaction;
 use RoundlyConsulting\Coupons\Support\CouponModel;
 use RoundlyConsulting\Coupons\Support\RedemptionGuard;
 use RoundlyConsulting\Money\Money;
@@ -45,7 +46,7 @@ final readonly class RedeemCouponAction
     {
         $couponId = $this->resolveCouponId($data->coupon, $data->redeemer);
 
-        return $this->newQuery()->getConnection()->transaction(function () use ($couponId, $data): RedemptionResult {
+        return CommittedTransaction::run($this->newQuery()->getModel()->getConnection(), function () use ($couponId, $data): RedemptionResult {
             $coupon = $this->newQuery()
                 ->whereKey($couponId)
                 ->lockForUpdate()

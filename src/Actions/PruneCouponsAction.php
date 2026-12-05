@@ -16,6 +16,12 @@ use RoundlyConsulting\Coupons\Support\CouponModel;
 final readonly class PruneCouponsAction
 {
     /**
+     * MySQL's earliest storable year: a cutoff before it can't be bound (PostgreSQL and MySQL
+     * refuse it), and no stored coupon expired that long ago.
+     */
+    private const int EARLIEST_YEAR = 1000;
+
+    /**
      * Soft deletes by default. `$force` deletes permanently — including coupons an earlier
      * soft prune already trashed, which would otherwise never be purged. Returns how many
      * coupons were pruned.
@@ -29,9 +35,15 @@ final readonly class PruneCouponsAction
             throw new InvalidArgumentException("The prune window must be zero days or more, {$days} given.");
         }
 
+        $now = CarbonImmutable::now();
+
+        if ($days >= (int) CarbonImmutable::create(self::EARLIEST_YEAR)?->diffInDays($now, absolute: true)) {
+            return 0;
+        }
+
         $query = CouponModel::class()::query()
             ->whereNotNull('expires_at')
-            ->where('expires_at', '<=', CarbonImmutable::now()->subDays($days));
+            ->where('expires_at', '<=', $now->subDays($days));
 
         if ($force) {
             $query->withTrashed();

@@ -37,3 +37,11 @@ it('prunes every expired coupon with a zero window', function (): void {
 it('refuses a negative window', function (): void {
     app(PruneCouponsAction::class)->execute(-1);
 })->throws(InvalidArgumentException::class, 'zero days or more, -1 given');
+
+it('prunes nothing when the window reaches past the earliest storable date', function (int $days): void {
+    $coupon = Coupon::factory()->create(['expires_at' => now()->subDays(40)]);
+
+    expect(app(PruneCouponsAction::class)->execute($days))->toBe(0)
+        ->and(app(PruneCouponsAction::class)->execute($days, force: true))->toBe(0)
+        ->and(Coupon::query()->whereKey($coupon->id)->exists())->toBeTrue();
+})->with([3_000_000, PHP_INT_MAX]);

@@ -6,6 +6,13 @@ All notable changes to `coupons-for-laravel` are documented in this file. The fo
 
 ## Unreleased
 
+### Fixed
+
+- A listener failing on `CouponRedeemed`, `CouponExhausted`, `CouponCreated` or `CouponRevoked` is
+  reported instead of failing a redemption, creation or revocation that is already stored.
+- `coupons:prune` with a window reaching before the year 1000 prunes nothing instead of failing on
+  PostgreSQL/MySQL.
+
 ## 2.0.0 - 2026-11-07
 
 ### Changed
