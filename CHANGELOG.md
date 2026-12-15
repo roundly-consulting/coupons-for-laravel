@@ -14,6 +14,8 @@ All notable changes to `coupons-for-laravel` are documented in this file. The fo
   PostgreSQL/MySQL.
 - A negative `maxDiscount` is refused at creation (`InvalidCouponDefinition`): it was stored, and
   `check()` called the coupon redeemable while every redemption failed in the discount math.
+- `CouponsFake::redeem()` returns the coupon with the uses recorded on the fake, this one included
+  (it returned the usage before the redemption: `usage` 0 and one use too many left).
 
 ## 2.0.0 - 2026-11-07
 

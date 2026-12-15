@@ -140,7 +140,8 @@ final class CouponsFake extends CouponManager
      * Records a success or — when the coupon would be refused — a failure, and never
      * throws. A success carries the discount and total the real redemption would compute and
      * consumes a use, so a second redemption of a single-use coupon is refused; a refusal
-     * carries a zero discount and the full price.
+     * carries a zero discount and the full price. The coupon counts the uses recorded here,
+     * this one included.
      */
     public function redeem(Coupon|string $coupon, Money $price, ?Model $redeemer = null): RedemptionResult
     {
@@ -150,8 +151,17 @@ final class CouponsFake extends CouponManager
 
         $discount = $reason === null ? $model->discountFor($price) : Money::zero($price->currency());
 
+        if ($reason === null) {
+            $this->countRedemption($model, $redeemer);
+        }
+
+        // The coupon as it stands after this use (a copy: the caller's model and the coupons
+        // created here keep their own usage), as the real redemption returns it.
+        $standing = clone $model;
+        $standing->usage = $model->usage + ($this->usage[$this->usageKey($model)] ?? 0);
+
         $result = new RedemptionResult(
-            coupon: $model,
+            coupon: $standing,
             discount: $discount,
             total: $price->subtract($discount),
             redeemer: $redeemer,
@@ -165,7 +175,6 @@ final class CouponsFake extends CouponManager
         }
 
         $this->redeemed[] = $result;
-        $this->countRedemption($model, $redeemer);
 
         return $result;
     }

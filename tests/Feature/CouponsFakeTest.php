@@ -504,3 +504,23 @@ it('refuses a code already taken on the fake or by a live row', function (): voi
 
     expect($created)->toBe(['SUMMER', 'FREED']);
 });
+
+// Regression: the fake returned the coupon with the usage before the redemption (usage 0 and one
+// use too many left on a single-use coupon), where the real redemption returns it after the use.
+it('returns the coupon after the use, as the real redemption does', function (): void {
+    Coupons::fake();
+    Coupons::create(CreateCouponData::freeShipping(code: 'TWICE', maxUsage: 2));
+    $row = Coupon::factory()->active()->percentage(1000)->create(['max_usage' => 3, 'usage' => 1]);
+    $cart = Money::ofMinor(100, 'EUR');
+
+    $first = Coupons::redeem('TWICE', $cart);
+    $second = Coupons::redeem('TWICE', $cart);
+    $refused = Coupons::redeem('TWICE', $cart);
+    $byRow = Coupons::redeem($row, $cart);
+
+    expect([$first->coupon->usage, $first->coupon->remainingUsage()])->toBe([1, 1])
+        ->and([$second->coupon->usage, $second->coupon->remainingUsage()])->toBe([2, 0])
+        ->and($refused->coupon->usage)->toBe(2)
+        ->and([$byRow->coupon->usage, $byRow->coupon->remainingUsage()])->toBe([2, 1])
+        ->and($row->usage)->toBe(1);
+});
