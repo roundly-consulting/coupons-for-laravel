@@ -61,6 +61,21 @@ final class RedemptionGuard
     }
 
     /**
+     * firstFailure() for the redemption itself, under the coupon's row lock: the per-redeemer cap
+     * counts the redeemer's rows as they are now, never a host transaction's older snapshot.
+     */
+    public function redemptionFailure(Coupon $coupon, Money $price, ?Model $redeemer): ?RedemptionFailureReason
+    {
+        $reason = $this->firstFailure($coupon, $price, null);
+
+        if ($reason !== null || $redeemer === null) {
+            return $reason;
+        }
+
+        return $coupon->isAtMaximumUsageForNow($redeemer) ? RedemptionFailureReason::AlreadyRedeemed : null;
+    }
+
+    /**
      * Throw the package exception that corresponds to the given reason, matching
      * the exact types and messages the action raised before this guard existed.
      *

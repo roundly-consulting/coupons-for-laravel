@@ -259,6 +259,32 @@ class Coupon extends Model
             && $this->usageBy($redeemer) >= $this->max_usage_per_redeemer;
     }
 
+    /**
+     * isAtMaximumUsageFor() for the redemption, under the coupon's row lock: the redeemer's rows
+     * are read with a shared lock, so they are the rows as they are now. A plain read inside a
+     * host's MySQL transaction (REPEATABLE READ) sees the snapshot of its first read and misses a
+     * redemption committed since. PostgreSQL refuses a lock with an aggregate, so the keys are
+     * read (no more than the cap) and counted here.
+     *
+     * @internal
+     */
+    public function isAtMaximumUsageForNow(Model $redeemer): bool
+    {
+        if ($this->max_usage_per_redeemer <= 0 || ! Config::boolean('coupons.redeemer.track', true)) {
+            return false;
+        }
+
+        $redemptions = $this->redemptions();
+        $rows = $redemptions
+            ->where('redeemer_type', $redeemer->getMorphClass())
+            ->where('redeemer_id', $redeemer->getKey())
+            ->sharedLock()
+            ->limit($this->max_usage_per_redeemer)
+            ->pluck($redemptions->getRelated()->getQualifiedKeyName());
+
+        return $rows->count() >= $this->max_usage_per_redeemer;
+    }
+
     public function hasBeenUsedAtLeastOnce(): bool
     {
         return $this->usage > 0;

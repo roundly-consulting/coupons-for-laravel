@@ -68,7 +68,7 @@ final readonly class RedeemCouponAction
                 return null;
             }
 
-            $reason = $this->guard->firstFailure($coupon, $data->price, $data->redeemer);
+            $reason = $this->guard->redemptionFailure($coupon, $data->price, $data->redeemer);
 
             if ($reason !== null) {
                 $refusal = [$coupon->code, $reason, $this->guard->exceptionFor($coupon, $reason, $data->price)];

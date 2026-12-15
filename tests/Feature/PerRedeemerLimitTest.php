@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\DB;
 use RoundlyConsulting\Coupons\Exceptions\CouponAlreadyRedeemed;
 use RoundlyConsulting\Coupons\Facades\Coupons;
 use RoundlyConsulting\Coupons\Models\Coupon;
@@ -99,3 +100,36 @@ it('stops enforcing the per-redeemer cap once tracking is switched off', functio
         ->and($coupon->usageBy($ada))->toBe(1)
         ->and($coupon->fresh()?->usage)->toBe(2);
 });
+
+// Regression: the per-redeemer count was a plain read. Inside a host's MySQL transaction
+// (REPEATABLE READ) that had already read, it saw the snapshot of that first read, so a
+// redemption another connection committed meanwhile was missed and a cap of one passed twice.
+// The coupon row is locked and current; the redeemer's rows are now read with a lock too.
+it('counts a redemption committed after the host transaction first read', function (): void {
+    $default = config('database.default');
+    config()->set('database.connections.racer', config("database.connections.{$default}"));
+    $coupon = Coupon::factory()->fixed(500, 'EUR')->active()->create(['max_usage_per_redeemer' => 1]);
+    $ada = Customer::query()->create(['name' => 'Ada']);
+
+    $redeem = fn () => DB::transaction(function () use ($coupon, $ada): void {
+        // The host's own read first: MySQL takes the transaction's snapshot here.
+        CouponRedemption::query()->count();
+
+        // Another connection redeems for Ada and commits.
+        DB::connection('racer')->table('coupon_redemptions')->insert([
+            'coupon_id' => $coupon->getKey(),
+            'redeemer_type' => $ada->getMorphClass(),
+            'redeemer_id' => $ada->getKey(),
+            'amount_discounted' => 500,
+            'currency' => 'EUR',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::connection('racer')->table('coupons')->where('id', $coupon->getKey())->increment('usage');
+
+        $coupon->redeemBy($ada, Money::ofMinor(5000, 'EUR'));
+    });
+
+    expect($redeem)->toThrow(CouponAlreadyRedeemed::class)
+        ->and($coupon->redemptions()->count())->toBe(1);
+})->skip(fn (): bool => DB::connection()->getDriverName() === 'sqlite', 'a second SQLite connection opens another in-memory database');

@@ -21,6 +21,9 @@ All notable changes to `coupons-for-laravel` are documented in this file. The fo
   (up to 10 inserts, then the code-space-exhausted error) instead of failing with
   `CouponCodeTaken` for a code the caller never gave. The insert runs in a savepoint, so a host's
   transaction survives a lost race on PostgreSQL.
+- The per-redeemer cap reads the redeemer's rows with a shared lock while redeeming, so inside a
+  host's MySQL transaction (REPEATABLE READ) that already read, a redemption committed meanwhile
+  is counted instead of missed from the old snapshot (two could pass a cap of one).
 - `CouponsFake::redeem()` returns the coupon with the uses recorded on the fake, this one included
   (it returned the usage before the redemption: `usage` 0 and one use too many left).
 
