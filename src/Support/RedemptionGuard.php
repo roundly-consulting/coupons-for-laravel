@@ -10,6 +10,7 @@ use RoundlyConsulting\Coupons\Exceptions\CouponAlreadyRedeemed;
 use RoundlyConsulting\Coupons\Exceptions\CouponAtMaxUsage;
 use RoundlyConsulting\Coupons\Exceptions\CouponExpired;
 use RoundlyConsulting\Coupons\Exceptions\CouponNotFound;
+use RoundlyConsulting\Coupons\Exceptions\CouponNotRedeemable;
 use RoundlyConsulting\Coupons\Exceptions\CurrencyMismatch;
 use RoundlyConsulting\Coupons\Exceptions\MinimumSpendNotMet;
 use RoundlyConsulting\Coupons\Models\Coupon;
@@ -67,7 +68,15 @@ final class RedemptionGuard
      */
     public function throwFor(Coupon $coupon, RedemptionFailureReason $reason, Money $price): never
     {
-        throw match ($reason) {
+        throw $this->exceptionFor($coupon, $reason, $price);
+    }
+
+    /**
+     * The package exception that corresponds to the given reason (what throwFor() throws).
+     */
+    public function exceptionFor(Coupon $coupon, RedemptionFailureReason $reason, Money $price): CouponNotFound|CouponNotRedeemable
+    {
+        return match ($reason) {
             RedemptionFailureReason::CurrencyMismatch => CurrencyMismatch::forCode(
                 $coupon->code,
                 $coupon->currency->code ?? '',

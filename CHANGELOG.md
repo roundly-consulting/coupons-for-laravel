@@ -12,6 +12,9 @@ All notable changes to `coupons-for-laravel` are documented in this file. The fo
   reported instead of failing a redemption, creation or revocation that is already stored.
 - `coupons:prune` with a window reaching before the year 1000 prunes nothing instead of failing on
   PostgreSQL/MySQL.
+- A refused redemption fires `CouponRedemptionFailed` after its transaction ends, so a listener's
+  writes are no longer rolled back (they were, for every reason but an unknown code), and a failing
+  listener is reported instead of replacing the refusal exception.
 - A negative `maxDiscount` is refused at creation (`InvalidCouponDefinition`): it was stored, and
   `check()` called the coupon redeemable while every redemption failed in the discount math.
 - `CouponsFake::redeem()` returns the coupon with the uses recorded on the fake, this one included

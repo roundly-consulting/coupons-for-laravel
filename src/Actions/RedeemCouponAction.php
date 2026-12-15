@@ -16,6 +16,7 @@ use RoundlyConsulting\Coupons\Exceptions\CouponAlreadyRedeemed;
 use RoundlyConsulting\Coupons\Exceptions\CouponAtMaxUsage;
 use RoundlyConsulting\Coupons\Exceptions\CouponExpired;
 use RoundlyConsulting\Coupons\Exceptions\CouponNotFound;
+use RoundlyConsulting\Coupons\Exceptions\CouponNotRedeemable;
 use RoundlyConsulting\Coupons\Exceptions\CurrencyMismatch;
 use RoundlyConsulting\Coupons\Exceptions\MinimumSpendNotMet;
 use RoundlyConsulting\Coupons\Models\Coupon;
@@ -25,6 +26,7 @@ use RoundlyConsulting\Coupons\Support\CouponModel;
 use RoundlyConsulting\Coupons\Support\RedemptionGuard;
 use RoundlyConsulting\Money\Money;
 use RoundlyConsulting\PackageToolkit\Support\Config;
+use Throwable;
 
 final readonly class RedeemCouponAction
 {
@@ -46,19 +48,33 @@ final readonly class RedeemCouponAction
     {
         $couponId = $this->resolveCouponId($data->coupon, $data->redeemer);
 
-        return CommittedTransaction::run($this->newQuery()->getModel()->getConnection(), function () use ($couponId, $data): RedemptionResult {
+        // A refusal leaves the transaction as a value: it ends without a write, and
+        // CouponRedemptionFailed runs after it, so its listeners' writes are never rolled back.
+        /** @var array{string, RedemptionFailureReason, CouponNotFound|CouponNotRedeemable}|null $refusal */
+        $refusal = null;
+
+        $result = CommittedTransaction::run($this->newQuery()->getModel()->getConnection(), function () use ($couponId, $data, &$refusal): ?RedemptionResult {
+            $refusal = null;
+
             $coupon = $this->newQuery()
                 ->whereKey($couponId)
                 ->lockForUpdate()
                 ->first();
 
             if ($coupon === null) {
-                $this->fail($this->describe($data->coupon), RedemptionFailureReason::NotFound, $data->redeemer);
+                $code = $this->describe($data->coupon);
+                $refusal = [$code, RedemptionFailureReason::NotFound, CouponNotFound::forCode($code)];
 
-                throw CouponNotFound::forCode($this->describe($data->coupon));
+                return null;
             }
 
-            $this->guard($coupon, $data->price, $data->redeemer);
+            $reason = $this->guard->firstFailure($coupon, $data->price, $data->redeemer);
+
+            if ($reason !== null) {
+                $refusal = [$coupon->code, $reason, $this->guard->exceptionFor($coupon, $reason, $data->price)];
+
+                return null;
+            }
 
             $discount = $coupon->discountFor($data->price);
             $total = $data->price->subtract($discount);
@@ -86,28 +102,29 @@ final readonly class RedeemCouponAction
 
             return $result;
         });
+
+        if ($refusal !== null || $result === null) {
+            [$code, $reason, $exception] = $refusal ?? [$this->describe($data->coupon), RedemptionFailureReason::NotFound, CouponNotFound::forCode($this->describe($data->coupon))];
+
+            $this->fail($code, $reason, $data->redeemer);
+
+            throw $exception;
+        }
+
+        return $result;
     }
 
     /**
-     * Delegate eligibility to the shared guard, preserving the exact exception
-     * types, messages, and precedence callers depended on before extraction. On a
-     * failing reason it also dispatches CouponRedemptionFailed before throwing.
-     *
-     * @throws CurrencyMismatch|MinimumSpendNotMet|CouponExpired|CouponAtMaxUsage|CouponAlreadyRedeemed
+     * Fire CouponRedemptionFailed. A failing listener is reported, never thrown: the caller gets
+     * the refusal it asked about, not the listener's exception.
      */
-    private function guard(Coupon $coupon, Money $price, ?Model $redeemer): void
-    {
-        $reason = $this->guard->firstFailure($coupon, $price, $redeemer);
-
-        if ($reason !== null) {
-            $this->fail($coupon->code, $reason, $redeemer);
-            $this->guard->throwFor($coupon, $reason, $price);
-        }
-    }
-
     private function fail(string $code, RedemptionFailureReason $reason, ?Model $redeemer): void
     {
-        CouponRedemptionFailed::dispatch($code, $reason, $redeemer);
+        try {
+            CouponRedemptionFailed::dispatch($code, $reason, $redeemer);
+        } catch (Throwable $exception) {
+            report($exception);
+        }
     }
 
     private function recordRedemption(Coupon $coupon, Money $discount, ?Model $redeemer): void

@@ -8,9 +8,12 @@ use RoundlyConsulting\Coupons\DataTransferObjects\CreateCouponData;
 use RoundlyConsulting\Coupons\Events\CouponCreated;
 use RoundlyConsulting\Coupons\Events\CouponExhausted;
 use RoundlyConsulting\Coupons\Events\CouponRedeemed;
+use RoundlyConsulting\Coupons\Events\CouponRedemptionFailed;
 use RoundlyConsulting\Coupons\Events\CouponRevoked;
 use RoundlyConsulting\Coupons\Exceptions\CouponAtMaxUsage;
 use RoundlyConsulting\Coupons\Exceptions\CouponCodeTaken;
+use RoundlyConsulting\Coupons\Exceptions\CouponExpired;
+use RoundlyConsulting\Coupons\Exceptions\CouponNotFound;
 use RoundlyConsulting\Coupons\Facades\Coupons;
 use RoundlyConsulting\Coupons\Models\Coupon;
 use RoundlyConsulting\Money\Money;
@@ -57,5 +60,35 @@ it('never fails a stored revocation when a CouponRevoked listener fails', functi
     Coupon::factory()->active()->create(['code' => 'KILL']);
 
     expect(Coupons::revoke('KILL')->isExpired())->toBeTrue();
+    Exceptions::assertReported(fn (RuntimeException $e): bool => $e->getMessage() === 'listener failed');
+});
+
+// Regression: CouponRedemptionFailed ran inside the redemption's transaction, which then rolled
+// back, so a listener's writes were lost for every reason but an unknown code, and a failing
+// listener replaced the refusal with its own exception.
+it('keeps the writes of a CouponRedemptionFailed listener for every reason', function (): void {
+    Event::listen(CouponRedemptionFailed::class, function (CouponRedemptionFailed $event): void {
+        Coupon::factory()->create(['code' => 'LOG-'.$event->code]);
+    });
+    Coupon::factory()->active()->expired()->fixed(50, 'EUR')->create(['code' => 'OLD']);
+    $pruned = Coupon::factory()->active()->fixed(50, 'EUR')->create(['code' => 'GONE']);
+    $cart = Money::ofMinor(100, 'EUR');
+
+    expect(fn () => Coupons::redeem('OLD', $cart))->toThrow(CouponExpired::class);
+    // Pruned between the caller's read and the lock: the in-transaction not-found.
+    $pruned->delete();
+    expect(fn () => Coupons::redeem($pruned, $cart))->toThrow(CouponNotFound::class)
+        ->and(fn () => Coupons::redeem('NOPE', $cart))->toThrow(CouponNotFound::class);
+
+    expect(Coupon::query()->where('code', 'like', 'LOG-%')->orderBy('id')->pluck('code')->all())
+        ->toBe(['LOG-OLD', 'LOG-GONE', 'LOG-NOPE']);
+});
+
+it('reports a failing CouponRedemptionFailed listener and still throws the refusal', function (): void {
+    failingListener(CouponRedemptionFailed::class);
+    Coupon::factory()->active()->expired()->fixed(50, 'EUR')->create(['code' => 'OLD']);
+
+    expect(fn () => Coupons::redeem('OLD', Money::ofMinor(100, 'EUR')))->toThrow(CouponExpired::class)
+        ->and(fn () => Coupons::redeem('NOPE', Money::ofMinor(100, 'EUR')))->toThrow(CouponNotFound::class);
     Exceptions::assertReported(fn (RuntimeException $e): bool => $e->getMessage() === 'listener failed');
 });
