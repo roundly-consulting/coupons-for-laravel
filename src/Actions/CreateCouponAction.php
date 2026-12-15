@@ -34,7 +34,9 @@ final readonly class CreateCouponAction
      *                                 a fixed value is negative, or the cap is negative.
      * @throws CurrencyMismatch when the minimum spend or cap is in another currency than the coupon.
      * @throws InvalidCouponConfiguration when a code must be generated and `coupons.code.*` is
-     *                                    unusable or its code space is exhausted.
+     *                                    unusable or its code space is exhausted (a generated
+     *                                    code another writer takes before the insert is drawn
+     *                                    again, up to MAX_CODE_ATTEMPTS inserts).
      * @throws CouponCodeTaken when a live coupon already holds the explicit code (a code only
      *                         soft-deleted coupons hold is free to reuse).
      */
@@ -60,12 +62,26 @@ final readonly class CreateCouponAction
             'max_discount' => $data->maxDiscount,
         ]);
 
-        try {
-            $coupon->save();
-        } catch (UniqueConstraintViolationException $e) {
-            // Another request took the code between the check above and this insert; the
-            // unique index on live codes is the arbiter.
-            throw CouponCodeTaken::forCode($code, $e);
+        for ($attempt = 1; ; $attempt++) {
+            try {
+                // A savepoint inside a host's transaction, so a lost race leaves it usable on
+                // PostgreSQL; the unique index on live codes is the arbiter.
+                $coupon->getConnection()->transaction(fn (): bool => $coupon->save());
+
+                break;
+            } catch (UniqueConstraintViolationException $e) {
+                // Another request took the code between the check and this insert.
+                if ($data->code !== null) {
+                    throw CouponCodeTaken::forCode($code, $e);
+                }
+
+                // A generated code: draw another one rather than report a code nobody gave.
+                if ($attempt >= self::MAX_CODE_ATTEMPTS) {
+                    throw InvalidCouponConfiguration::codeSpaceExhausted(self::MAX_CODE_ATTEMPTS);
+                }
+
+                $coupon->code = $code = $this->createUniqueCode();
+            }
         }
 
         if (! $quiet) {

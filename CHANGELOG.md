@@ -17,6 +17,10 @@ All notable changes to `coupons-for-laravel` are documented in this file. The fo
   listener is reported instead of replacing the refusal exception.
 - A negative `maxDiscount` is refused at creation (`InvalidCouponDefinition`): it was stored, and
   `check()` called the coupon redeemable while every redemption failed in the discount math.
+- A generated code another writer takes between the free-code check and the insert is drawn again
+  (up to 10 inserts, then the code-space-exhausted error) instead of failing with
+  `CouponCodeTaken` for a code the caller never gave. The insert runs in a savepoint, so a host's
+  transaction survives a lost race on PostgreSQL.
 - `CouponsFake::redeem()` returns the coupon with the uses recorded on the fake, this one included
   (it returned the usage before the redemption: `usage` 0 and one use too many left).
 

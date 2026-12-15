@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Random\Engine\Mt19937;
 use Random\Engine\Secure;
@@ -184,4 +185,32 @@ it('gives up with a clear error once the code space is exhausted', function (): 
 
 it('resolves a cryptographically secure randomizer by default', function (): void {
     expect(app(Randomizer::class)->engine)->toBeInstanceOf(Secure::class);
+});
+
+// Regression: a generated code another writer took between the free-code check and the insert
+// failed with CouponCodeTaken, naming a code the caller never gave. It is drawn again now, in a
+// savepoint, so a host's transaction stays usable on PostgreSQL.
+it('draws a generated code again when another writer takes it before the insert', function (bool $inHostTransaction): void {
+    $taken = null;
+    Coupon::creating(function (Coupon $coupon) use (&$taken): void {
+        if ($taken === null) {
+            $taken = $coupon->code;
+            DB::table('coupons')->insert(['code' => $coupon->code, 'value' => 0]);
+        }
+    });
+
+    $code = $inHostTransaction ? DB::transaction(fn (): string => generatedCode()) : generatedCode();
+
+    expect($taken)->toBeString()
+        ->and($code)->not->toBe($taken)
+        // The staged writer's row runs inside the failed insert's savepoint and goes with it.
+        ->and(Coupon::query()->pluck('code')->all())->toBe([$code]);
+})->with(['on its own' => false, 'inside a host transaction' => true]);
+
+it('gives up with the exhausted error when every generated code loses the insert race', function (): void {
+    Coupon::creating(function (Coupon $coupon): void {
+        DB::table('coupons')->insert(['code' => $coupon->code, 'value' => 0]);
+    });
+
+    expect(fn () => generatedCode())->toThrow(InvalidCouponConfiguration::class, 'in 10 attempts');
 });
