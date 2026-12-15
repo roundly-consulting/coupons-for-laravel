@@ -6,7 +6,7 @@ namespace RoundlyConsulting\Coupons\Exceptions;
 
 /**
  * Thrown when a coupon's definition breaks an invariant: a blank code, a fixed coupon
- * without a currency, a percentage outside 0..100 %, or a negative fixed amount.
+ * without a currency, a percentage outside 0..100 %, a negative fixed amount, or a negative cap.
  */
 final class InvalidCouponDefinition extends CouponException
 {
@@ -28,5 +28,10 @@ final class InvalidCouponDefinition extends CouponException
     public static function negativeValue(int $value): self
     {
         return new self("A fixed coupon's value is an amount of minor units and cannot be negative, {$value} given.");
+    }
+
+    public static function negativeMaxDiscount(string $cap): self
+    {
+        return new self("A coupon's maximum discount cannot be negative, {$cap} given.");
     }
 }

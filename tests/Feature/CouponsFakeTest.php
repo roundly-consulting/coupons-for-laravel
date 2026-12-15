@@ -402,6 +402,15 @@ it('refuses the same invalid definitions the real create does', function (Discou
     'percentage out of range' => [DiscountType::Percentage, 10_001, null],
 ]);
 
+it('refuses a negative max discount like the real create does', function (): void {
+    $fake = Coupons::fake();
+
+    expect(fn () => Coupons::create(CreateCouponData::percentage(10, maxDiscount: Money::ofMinor(-1, 'EUR'))))
+        ->toThrow(InvalidCouponDefinition::class);
+
+    $fake->assertNothingCreated();
+});
+
 // Regression: the fake recorded every successful redemption but never counted it, so a
 // single-use coupon — created on the fake or seeded as a row — and a one-per-customer cap all
 // redeemed twice under the fake while production refused the second attempt.

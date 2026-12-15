@@ -83,8 +83,8 @@ final readonly class CreateCouponData
      * hold (generated or normalised), named in the error.
      *
      * @throws InvalidCouponDefinition when the code is blank, a fixed coupon has no currency
-     *                                 or a negative value, or a percentage is outside
-     *                                 0..10000 basis points.
+     *                                 or a negative value, a percentage is outside
+     *                                 0..10000 basis points, or the cap is negative.
      */
     public function assertValid(string $code): void
     {
@@ -104,6 +104,11 @@ final readonly class CreateCouponData
 
         if ($this->type === DiscountType::Percentage && ($this->value < 0 || $this->value > 10_000)) {
             throw InvalidCouponDefinition::percentOutOfRange($this->value);
+        }
+
+        // A negative cap would pass check() and then fail every redemption in the discount math.
+        if ($this->maxDiscount?->isNegative() === true) {
+            throw InvalidCouponDefinition::negativeMaxDiscount((string) $this->maxDiscount);
         }
     }
 

@@ -31,7 +31,7 @@ final readonly class CreateCouponAction
      *
      * @throws InvalidCouponDefinition when the explicit code is blank, a fixed coupon has no
      *                                 currency, a percentage is outside 0..10000 basis points,
-     *                                 or a fixed value is negative.
+     *                                 a fixed value is negative, or the cap is negative.
      * @throws CurrencyMismatch when the minimum spend or cap is in another currency than the coupon.
      * @throws InvalidCouponConfiguration when a code must be generated and `coupons.code.*` is
      *                                    unusable or its code space is exhausted.

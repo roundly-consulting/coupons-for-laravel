@@ -64,6 +64,15 @@ it('rejects a negative fixed value', function (): void {
     app(CreateCouponAction::class)->execute(new CreateCouponData(type: DiscountType::Fixed, value: -1, currency: Currency::of('EUR')));
 })->throws(InvalidCouponDefinition::class, 'cannot be negative');
 
+// Regression: a negative cap was stored, so check() called the coupon redeemable while every
+// redemption failed in money's discount math.
+it('rejects a negative max discount', function (): void {
+    expect(fn () => app(CreateCouponAction::class)->execute(CreateCouponData::percentage(10, maxDiscount: Money::ofMinor(-500, 'EUR'))))
+        ->toThrow(InvalidCouponDefinition::class, "A coupon's maximum discount cannot be negative, -5.00 EUR given.");
+
+    expect(Coupon::query()->count())->toBe(0);
+});
+
 it('rejects a percentage outside 0..10000 basis points', function (int $basisPoints): void {
     expect(fn () => app(CreateCouponAction::class)->execute(new CreateCouponData(type: DiscountType::Percentage, value: $basisPoints)))
         ->toThrow(InvalidCouponDefinition::class, 'basis points');

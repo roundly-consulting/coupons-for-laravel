@@ -12,6 +12,8 @@ All notable changes to `coupons-for-laravel` are documented in this file. The fo
   reported instead of failing a redemption, creation or revocation that is already stored.
 - `coupons:prune` with a window reaching before the year 1000 prunes nothing instead of failing on
   PostgreSQL/MySQL.
+- A negative `maxDiscount` is refused at creation (`InvalidCouponDefinition`): it was stored, and
+  `check()` called the coupon redeemable while every redemption failed in the discount math.
 
 ## 2.0.0 - 2026-11-07
 

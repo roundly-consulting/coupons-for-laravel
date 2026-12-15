@@ -365,6 +365,7 @@ it('matches the wire contract fixture', function (): void {
                 'fixed_without_currency' => InvalidCouponDefinition::fixedWithoutCurrency('TENOFF')->getMessage(),
                 'percent_out_of_range' => InvalidCouponDefinition::percentOutOfRange(10001)->getMessage(),
                 'negative_value' => InvalidCouponDefinition::negativeValue(-5)->getMessage(),
+                'negative_max_discount' => InvalidCouponDefinition::negativeMaxDiscount('-5.00 EUR')->getMessage(),
                 'invalid_charset' => InvalidCouponConfiguration::invalidCharset('must contain at least 2 symbols')->getMessage(),
                 'code_space_exhausted' => InvalidCouponConfiguration::codeSpaceExhausted(10)->getMessage(),
             ],

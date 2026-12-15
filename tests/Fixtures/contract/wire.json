@@ -542,6 +542,7 @@
         "fixed_without_currency": "Fixed coupon [TENOFF] must be locked to a currency: its value is an amount of minor units of that currency.",
         "percent_out_of_range": "A percentage coupon's value is in basis points and must be between 0 and 10000 (0..100 %), 10001 given.",
         "negative_value": "A fixed coupon's value is an amount of minor units and cannot be negative, -5 given.",
+        "negative_max_discount": "A coupon's maximum discount cannot be negative, -5.00 EUR given.",
         "invalid_charset": "Configuration value [coupons.code.charset] must contain at least 2 symbols.",
         "code_space_exhausted": "Could not generate a unique coupon code in 10 attempts: the code space set by [coupons.code.length] and [coupons.code.charset] is nearly exhausted. Widen it, or pass an explicit code."
     },
